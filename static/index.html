@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LeadLoop helps small businesses manage leads and follow-ups.">
+  <title>LeadLoop — Sales follow-up, under control</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">L</span><span>LeadLoop</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav-item" href="#leads">◎ <span>Leads</span></a>
+      <div class="sidebar-note"><strong>Never lose a lead.</strong><p>Keep every opportunity moving with timely follow-ups.</p></div>
+      <div class="sidebar-footer">LEARNING MVP · v0.3</div>
+    </aside>
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div><p class="eyebrow">SALES WORKSPACE</p><h1>Good business starts with good follow-up.</h1></div>
+        <button class="primary-btn" id="addLeadBtn">＋ Add lead</button>
+      </header>
+      <section class="stats-grid">
+        <article class="stat-card"><span>Total leads</span><strong id="totalLeads">—</strong><small>All recorded opportunities</small></article>
+        <article class="stat-card"><span>Active opportunities</span><strong id="activeLeads">—</strong><small>Still in your pipeline</small></article>
+        <article class="stat-card"><span>Pipeline value</span><strong id="pipelineValue">—</strong><small>Estimated active deal value</small></article>
+        <article class="stat-card"><span>Follow-ups needing attention</span><strong id="followUpsDue">—</strong><small>Overdue or due today</small></article>
+        <article class="stat-card"><span>Conversion rate</span><strong id="conversionRate">—</strong><small>Won leads ÷ all leads</small></article>
+      </section>
+      <section class="content-card" id="leads">
+        <div class="section-heading"><div><p class="eyebrow">YOUR OPPORTUNITIES</p><h2>Lead pipeline</h2></div><input id="searchInput" class="search" type="search" placeholder="Search leads..." aria-label="Search leads"></div>
+        <div class="filter-toolbar">
+          <div class="filter-row">
+            <button class="filter active" data-filter="All">All leads</button>
+            <button class="filter" data-filter="New">New</button>
+            <button class="filter" data-filter="Contacted">Contacted</button>
+            <button class="filter" data-filter="Quotation Sent">Quotation sent</button>
+            <button class="filter" data-filter="Negotiation">Negotiation</button>
+            <button class="filter" data-filter="Won">Won</button>
+            <button class="filter" data-filter="Lost">Lost</button>
+          </div>
+          <select id="followUpFilter" class="follow-up-filter" aria-label="Filter follow-ups">
+            <option value="All">All follow-ups</option><option value="overdue">Overdue</option><option value="today">Due today</option><option value="upcoming">Upcoming</option><option value="none">Not scheduled</option>
+          </select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>CONTACT</th><th>DEAL VALUE</th><th>STAGE</th><th>NEXT FOLLOW-UP</th><th>ACTIONS</th></tr></thead><tbody id="leadTable"><tr><td colspan="5" class="empty">Loading leads...</td></tr></tbody></table></div>
+        <p class="footnote">Pilot workspace: use test data only. Individual accounts, business data isolation and automated backups are not yet implemented.</p>
+      </section>
+    </main>
+  </div>
+  <dialog id="leadDialog">
+    <form id="leadForm">
+      <div class="dialog-heading"><div><p class="eyebrow" id="dialogEyebrow">NEW OPPORTUNITY</p><h2 id="dialogTitle">Add a lead</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <label>Customer name<input name="name" required maxlength="120" placeholder="e.g. Sarah N."></label>
+      <label>Phone number<input name="phone" required maxlength="40" placeholder="e.g. 2567XXXXXXXX"></label>
+      <label>Business / requirement<input name="business" maxlength="160" placeholder="e.g. Website design"></label>
+      <div class="form-grid">
+        <label>Estimated value (UGX)<input name="value" type="number" min="0" step="1000" value="0"></label>
+        <label>Lead source<select name="source"><option>WhatsApp</option><option>Instagram</option><option>Facebook</option><option>Referral</option><option>Website</option><option>Other</option></select></label>
+      </div>
+      <div class="form-grid">
+        <label>Sales stage<select name="stage"><option>New</option><option>Contacted</option><option>Quotation Sent</option><option>Negotiation</option><option>Won</option><option>Lost</option></select></label>
+        <label>Next follow-up<input name="next_follow_up" type="date"></label>
+      </div>
+      <label>Notes<textarea name="notes" rows="3" maxlength="2000" placeholder="What does the customer need?"></textarea></label>
+      <p class="form-hint">Use an international phone number including country code, e.g. 2567XXXXXXXX.</p>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn" id="saveLeadBtn">Save lead</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
